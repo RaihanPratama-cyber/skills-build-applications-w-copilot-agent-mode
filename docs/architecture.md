@@ -30,9 +30,9 @@ OctoFit Tracker is a three-tier application for a school fitness program. The st
 
 Record your plan here before editing code.
 
-- Presentation tier decision:
-- Logic tier decision:
-- Data tier decision:
+- Presentation tier decision: React 19 with TypeScript, Vite, React Router, and Bootstrap 5 in octofit-tracker/frontend/src, with a shared API client in src/api/client.ts and routed Activities, Teams, Leaderboard, and Workouts views on port 5173.
+- Logic tier decision: Express 4 with TypeScript in octofit-tracker/backend/src, exposing REST endpoints under /api/* on port 8000, with routes delegating to services and deliberate 4xx validation for malformed or missing references.
+- Data tier decision: MongoDB on port 27017 with Mongoose models for User, Team, Activity, and Workout in backend/src/models, plus a repeatable seed script in backend/src/scripts/seed.ts for users, teams, activities, and workouts.
 - Activity tracking approach:
 - Team management approach:
 - Leaderboard approach:
