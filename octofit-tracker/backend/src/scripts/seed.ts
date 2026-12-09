@@ -54,6 +54,24 @@ export async function seed() {
       { $set: { title: 'Strength Circuit', focus: 'strength', minutes: 30, difficulty: 'moderate' } },
       { upsert: true },
     );
+    const octocat = await upsertDemoUser('Octocat', 'octocat@example.com', octocats._id, 'consistency');
+    const octocatRunAt = new Date('2026-01-12T12:00:00.000Z');
+    const monaCycleAt = new Date('2026-01-13T12:00:00.000Z');
+    await Activity.updateOne(
+      { user: octocat._id, team: octocats._id, type: 'run', occurredAt: octocatRunAt },
+      { $set: { user: octocat._id, team: octocats._id, type: 'run', minutes: 30, points: 30, occurredAt: octocatRunAt } },
+      { upsert: true },
+    );
+    await Activity.updateOne(
+      { user: mona._id, team: octocats._id, type: 'cycle', occurredAt: monaCycleAt },
+      { $set: { user: mona._id, team: octocats._id, type: 'cycle', minutes: 45, points: 45, occurredAt: monaCycleAt } },
+      { upsert: true },
+    );
+    await Workout.updateOne(
+      { title: 'Recovery Yoga' },
+      { $set: { title: 'Recovery Yoga', focus: 'mobility', minutes: 20, difficulty: 'easy' } },
+      { upsert: true },
+    );
   } finally {
     await disconnectDatabase();
   }
