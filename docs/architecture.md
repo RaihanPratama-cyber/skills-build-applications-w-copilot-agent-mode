@@ -30,13 +30,13 @@ OctoFit Tracker is a three-tier application for a school fitness program. The st
 
 Record your plan here before editing code.
 
-- Presentation tier decision:
-- Logic tier decision:
-- Data tier decision:
-- Activity tracking approach:
-- Team management approach:
-- Leaderboard approach:
-- Workout suggestions approach:
+- Presentation tier decision: React 19 with TypeScript, Vite, React Router, and Bootstrap 5 in octofit-tracker/frontend/src, with a shared API client in src/api/client.ts and routed Activities, Teams, Leaderboard, and Workouts views on port 5173.
+- Logic tier decision: Express 4 with TypeScript in octofit-tracker/backend/src, exposing REST endpoints under /api/* on port 8000, with routes delegating to services and deliberate 4xx validation for malformed or missing references.
+- Data tier decision: MongoDB on port 27017 with Mongoose models for User, Team, Activity, and Workout in backend/src/models, plus a repeatable seed script in backend/src/scripts/seed.ts for users, teams, activities, and workouts.
+- Activity tracking approach: Let users create and list activities through POST and GET /api/activities, validating the user ObjectId, activity type, duration, and date in the backend service, storing records with Mongoose, and showing loading, error, empty, and refreshed states in the React Activities view.
+- Team management approach: List seeded teams with their members through GET /api/teams, resolve member user references in the backend service, return a deliberate 4xx response for malformed references, and render team names, descriptions, and members in the React Teams view.
+- Leaderboard approach: Compute rankings in the backend from stored activities, aggregating points or duration per user and team for GET /api/leaderboard, sort descending deterministically, and display ranked users and teams in the React Leaderboard view.
+- Workout suggestions approach: Serve seeded workout suggestions through GET /api/workouts, support the documented query filtering in the backend service, and render workout names, categories, difficulty, and duration in the React Workouts view with loading and error states.
 
 ## Test plan
 
